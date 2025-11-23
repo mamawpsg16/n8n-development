@@ -14,15 +14,33 @@ services:
       - N8N_PROTOCOL=http
       - NODE_ENV=development
       - WEBHOOK_URL=http://localhost:5678/
+      # Uncomment these for custom data persistence location
+      # - N8N_USER_FOLDER=/home/node/.n8n
+      # - GENERIC_TIMEZONE=Asia/Manila
     volumes:
       - n8n_data:/home/node/.n8n
-      # ADD THIS LINE - Mount workflows directory
-      - ./n8n-workflows:/home/node/.n8n/workflows
+      # Optional: Mount local files for custom nodes development
+      # - ./custom-nodes:/home/node/.n8n/custom
     networks:
       - n8n-network
 
+  # Optional: PostgreSQL database for production-like setup
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: n8n-postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     - POSTGRES_USER=n8n
+  #     - POSTGRES_PASSWORD=n8n_password
+  #     - POSTGRES_DB=n8n
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - n8n-network
+
 volumes:
   n8n_data:
+  # postgres_data:
 
 networks:
   n8n-network:
